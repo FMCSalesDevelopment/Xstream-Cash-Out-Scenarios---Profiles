@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FHA Cash Out Scenario Goal Profiles | Freedom Mortgage</title>
+
+  <!--
+    Brand asset setup:
+    1. Place approved Freedom Mortgage logo files in an /assets folder.
+    2. Update the image paths below if your file names are different.
+    3. Do not recreate, recolor, crop, stretch, or separate the eagle and wordmark.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Freedom Mortgage 2026 brand palette */
+      --fm-dark-blue: #1D3146;
+      --fm-medium-blue: #499CC9;
+      --fm-bright-blue: #6ED8FF;
+      --fm-bright-blue-white-bg: #499CC9;
+      --fm-teal: #35CCBA;
+      --fm-dark-teal: #00838F;
+      --fm-white: #FFFFFF;
+      --fm-light-gray: #F4F7F9;
+      --fm-soft-blue: #E7F7FF;
+      --fm-ink: #1D3146;
+      --fm-muted: #5F6F7E;
+      --fm-border: #D7E4EC;
+      --fm-shadow: 0 18px 40px rgba(29, 49, 70, 0.18);
+      --fm-radius: 18px;
+      --fm-radius-small: 12px;
+      --fm-max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", Arial, Helvetica, sans-serif;
+      background: var(--fm-white);
+      color: var(--fm-ink);
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, var(--fm-dark-blue) 0 72px, transparent 72px),
+        linear-gradient(180deg, #ffffff 0%, #f7fbfd 100%);
+    }
+
+    .brand-rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 72px;
+      background: var(--fm-dark-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .brand-rail span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: var(--fm-bright-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .content-wrap {
+      margin-left: 72px;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: var(--fm-dark-blue);
+      color: var(--fm-white);
+      padding: 34px 28px 56px;
+    }
+
+    .hero-inner {
+      max-width: var(--fm-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 172px;
+      max-width: 45vw;
+      height: auto;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--fm-white);
+    }
+
+    .brand-logo:not([src]),
+    .brand-logo[src=""] {
+      display: none;
+    }
+
+    .brand-logo:not([src]) + .logo-fallback,
+    .brand-logo[src=""] + .logo-fallback {
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--fm-bright-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--fm-teal);
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-family: "Canela Text Black", Georgia, "Times New Roman", serif;
+      font-size: clamp(2.55rem, 5.5vw, 5.35rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--fm-white);
+    }
+
+    .intro {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: #DDECF4;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .hero-card {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      justify-items: end;
+    }
+
+    .hero-photo {
+      width: min(100%, 460px);
+      height: 292px;
+      object-fit: cover;
+      border-radius: 18px 18px 18px 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--fm-medium-blue);
+    }
+
+    .hero-lines {
+      width: min(100%, 460px);
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-lines span {
+      display: block;
+      height: 2px;
+      background: rgba(110, 216, 255, 0.48);
+      border-radius: 999px;
+    }
+
+    .controls-section {
+      max-width: var(--fm-max-width);
+      margin: -30px auto 0;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: var(--fm-radius);
+      background: var(--fm-white);
+      box-shadow: var(--fm-shadow);
+      border: 1px solid rgba(215, 228, 236, 0.9);
+    }
+
+    label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--fm-border);
+      border-radius: 999px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--fm-ink);
+      background: #fbfdff;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--fm-medium-blue);
+      box-shadow: 0 0 0 4px rgba(73, 156, 201, 0.2);
+    }
+
+    .action-button {
+      border: none;
+      border-radius: 999px;
+      min-height: 50px;
+      padding: 0 22px;
+      background: var(--fm-dark-blue);
+      color: var(--fm-white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 10px 20px rgba(29, 49, 70, 0.22);
+    }
+
+    .action-button:hover,
+    .action-button:focus-visible {
+      background: #00476A;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(29, 49, 70, 0.28);
+    }
+
+    main {
+      max-width: var(--fm-max-width);
+      margin: 0 auto;
+      padding: 42px 28px 70px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--fm-medium-blue);
+      padding-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+      line-height: 1.1;
+      color: var(--fm-medium-blue);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--fm-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 24px;
+    }
+
+    .profile-card {
+      min-height: 420px;
+      perspective: 1200px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .profile-card:focus-visible {
+      outline: 4px solid rgba(110, 216, 255, 0.7);
+      outline-offset: 6px;
+      border-radius: var(--fm-radius);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      transform-style: preserve-3d;
+      transition: transform 650ms cubic-bezier(0.2, 0.65, 0.2, 1);
+    }
+
+    .profile-card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      border-radius: var(--fm-radius);
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(29, 49, 70, 0.15);
+      border: 1px solid var(--fm-border);
+    }
+
+    .card-front {
+      background: var(--fm-white);
+    }
+
+    .card-image {
+      position: relative;
+      height: 130px;
+      background: var(--fm-soft-blue);
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.08) contrast(1.02);
+    }
+
+    .card-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(29, 49, 70, 0.04), rgba(29, 49, 70, 0.42));
+    }
+
+    .scenario-number {
+      position: absolute;
+      left: 22px;
+      bottom: -24px;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--fm-dark-blue);
+      color: var(--fm-white);
+      font-weight: 800;
+      font-size: 1rem;
+      border: 4px solid var(--fm-white);
+      box-shadow: 0 8px 16px rgba(29, 49, 70, 0.2);
+    }
+
+    .card-body {
+      padding: 40px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .scenario-title {
+      margin: 0 0 10px;
+      color: var(--fm-dark-blue);
+      font-size: 1.2rem;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .borrower-name {
+      margin: 0;
+      color: var(--fm-dark-teal);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #EAF8FC;
+      color: var(--fm-dark-blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .card-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: var(--fm-medium-blue);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .card-prompt::after {
+      content: "→";
+      color: var(--fm-teal);
+      font-size: 1rem;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      padding: 24px;
+      background: var(--fm-dark-blue);
+      color: var(--fm-white);
+      border-color: rgba(110, 216, 255, 0.28);
+    }
+
+    .back-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 16px;
+      padding-bottom: 13px;
+      border-bottom: 2px solid rgba(110, 216, 255, 0.45);
+      color: var(--fm-white);
+      font-size: 1rem;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    .back-heading span {
+      color: var(--fm-bright-blue);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    .goal-detail {
+      margin: 0;
+      color: #EAF6FC;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      font-weight: 400;
+    }
+
+    .key-focus {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-left: 5px solid var(--fm-teal);
+      background: rgba(110, 216, 255, 0.11);
+      border-radius: 0 12px 12px 0;
+      color: var(--fm-white);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .card-back .card-prompt {
+      color: var(--fm-bright-blue);
+      margin-top: 18px;
+    }
+
+    .card-back .card-prompt::after {
+      content: "↩";
+      color: var(--fm-teal);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      padding: 40px 20px;
+      color: var(--fm-muted);
+      font-weight: 700;
+      background: var(--fm-light-gray);
+      border-radius: var(--fm-radius);
+      border: 1px solid var(--fm-border);
+    }
+
+    footer {
+      margin-left: 72px;
+      background: var(--fm-dark-blue);
+      color: var(--fm-white);
+      padding: 28px;
+    }
+
+    .footer-inner {
+      max-width: var(--fm-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .footer-logo {
+      width: 140px;
+      max-width: 40vw;
+      height: auto;
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: #DDECF4;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .eho-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--fm-white);
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--fm-white);
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-lockup {
+        margin-bottom: 30px;
+      }
+
+      .hero-card {
+        justify-items: start;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        background: linear-gradient(180deg, #ffffff 0%, #f7fbfd 100%);
+      }
+
+      .brand-rail {
+        display: none;
+      }
+
+      .content-wrap,
+      footer {
+        margin-left: 0;
+      }
+
+      header {
+        padding: 28px 20px 48px;
+      }
+
+      .controls-section {
+        padding: 0 20px;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 36px 20px 54px;
+      }
+
+      .profile-card,
+      .card-inner {
+        min-height: 500px;
+      }
+
+      .card-back {
+        overflow-y: auto;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card-inner,
+      .action-button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="brand-rail" aria-hidden="true">
+      <span>Goal Profiles</span>
+    </aside>
+
+    <div class="content-wrap">
+      <header>
+        <div class="hero-inner">
+          <section aria-labelledby="pageTitle">
+            <div class="brand-lockup">
+              <img class="brand-logo" src="assets/freedom-mortgage-logo-white.svg" alt="Freedom Mortgage" />
+              <span class="logo-fallback">Freedom Mortgage</span>
+            </div>
+
+            <span class="eyebrow">Borrower Discovery Training</span>
+            <h1 id="pageTitle">FHA Cash Out Scenario Goal Profiles</h1>
+            <p class="intro">
+              Click each borrower profile card to reveal the goal details. Use the search bar to filter by borrower, scenario topic, financial need, or training focus.
+            </p>
+          </section>
+
+          <section class="hero-card" aria-label="Homeownership imagery">
+            <img
+              class="hero-photo"
+              src="assets/family-homeownership.jpg"
+              alt="Family enjoying time outside their home"
+              onerror="this.style.display='none'"
+            />
+            <div class="hero-lines" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </section>
+        </div>
+      </header>
+
+      <section class="controls-section" aria-label="Page controls">
+        <div class="controls">
+          <label for="searchInput">Search borrower profiles</label>
+          <input
+            id="searchInput"
+            class="search-box"
+            type="search"
+            placeholder="Search scenarios, borrowers, goals, or keywords"
+          />
+          <button class="action-button" id="resetButton" type="button">Reset Cards</button>
+        </div>
+      </section>
+
+      <main>
+        <div class="section-heading">
+          <h2>Borrower Profile Cards</h2>
+          <p>Press Enter or Space to flip a focused card.</p>
+        </div>
+
+        <section class="card-grid" id="cardGrid" aria-live="polite"></section>
+        <div class="empty-state" id="emptyState">No matching borrower profiles found.</div>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <img class="footer-logo" src="assets/freedom-mortgage-logo-white.svg" alt="Freedom Mortgage" />
+      <p class="footer-copy">
+        Internal training resource. © 2026 Freedom Mortgage Corporation. This is not a commitment to lend. Application required and subject to underwriting approval.
+      </p>
+      <span class="eho-mark" aria-label="Equal Housing Opportunity">EHO</span>
+    </div>
+  </footer>
+
+  <script>
+    const imageMap = {
+      improvement: "assets/home-improvement.jpg",
+      consolidation: "assets/debt-consolidation.jpg",
+      family: "assets/family-budget.jpg",
+      retirement: "assets/retirement-planning.jpg",
+      investment: "assets/business-investment.jpg",
+      student: "assets/relocation-planning.jpg",
+      wedding: "assets/wedding-planning.jpg",
+      kitchen: "assets/kitchen-renovation.jpg",
+      business: "assets/business-growth.jpg",
+      freelance: "assets/freelance-business.jpg"
+    };
+
+    const borrowerProfiles = [
+      {
+        number: "01",
+        title: "Home Improvement / Basic Cash Out",
+        borrower: "John and Mary",
+        tags: ["Home Improvement", "$50K Cash Out", "Fixed Rate"],
+        image: imageMap.improvement,
+        imageAlt: "Bright kitchen and home renovation planning materials",
+        focus: "Access equity for renovations while keeping the payment stable and manageable.",
+        detail: "John and Mary have owned their home for several years and have built significant equity, but have struggled to save enough cash to complete the home improvement projects they have been putting off. John would like to build a backyard patio and outdoor entertainment space for family gatherings, while Mary wants to renovate the outdated kitchen to improve both functionality and the long-term value of the home. They are exploring a cash out refinance to access approximately $50,000 and are primarily interested in maintaining a stable fixed-rate payment without significantly increasing their monthly obligations."
+      },
+      {
+        number: "02",
+        title: "Debt Consolidation / Fixed Income Borrower",
+        borrower: "Alice Firstimer",
+        tags: ["Fixed Income", "Debt Consolidation", "Cash Flow"],
+        image: imageMap.consolidation,
+        imageAlt: "Person reviewing household bills at a table",
+        focus: "Consolidate revolving debt into a manageable mortgage payment and reduce financial stress.",
+        detail: "Alice Firstimer is living on a fixed income and has become increasingly dependent on credit cards to cover everyday expenses, medical bills, and rising living costs. Although she has remained current on her payments, she feels financially overwhelmed and worries that continuing to rely on revolving debt will eventually create long-term hardship. Alice is hoping to consolidate her existing debt into one manageable mortgage payment to improve her monthly cash flow, reduce financial stress, and create a small financial cushion for emergencies."
+      },
+      {
+        number: "03",
+        title: "Child Support / Cash Flow Sensitivity",
+        borrower: "John and Mary",
+        tags: ["Child Support", "Student Loan", "$10K Reserves"],
+        image: imageMap.family,
+        imageAlt: "Family reviewing a monthly budget together",
+        focus: "Lower monthly obligations, consolidate debt, and create emergency reserves.",
+        detail: "John recently finalized a difficult custody battle and is now responsible for a substantial monthly child support obligation. While he and his current wife, Mary, have remained current on their debts, the additional court-ordered expense has significantly reduced their disposable income and made monthly budgeting difficult. They are concerned that a future emergency or unexpected expense could jeopardize their ability to remain financially stable and continue making child support payments on time. Their primary goal is to consolidate all existing debt, including a deferred student loan that will soon enter repayment, while also accessing approximately $10,000 in reserves to improve their financial security and keep their monthly obligations as low as possible."
+      },
+      {
+        number: "04",
+        title: "Multiple Properties / Retirement Planning / Community Property",
+        borrower: "Patrick and Lorraine Purchaser",
+        tags: ["Retirement", "Second Property", "$170K Renovation"],
+        image: imageMap.retirement,
+        imageAlt: "Couple planning future finances at home",
+        focus: "Simplify obligations before retirement and fund renovations on a second property.",
+        detail: "Patrick and Lorraine Purchaser are preparing for retirement within the next several years and want to simplify their overall financial obligations before transitioning to a fixed-income lifestyle. They currently own a second property that requires extensive renovations, but they are hesitant to refinance that home because they are concerned it may not meet property condition requirements. Instead, they would like to consolidate all existing mortgage obligations into their primary residence through a cash out refinance and access approximately $170,000 to fully renovate the second property before retirement. Patrick strongly prefers to be the only borrower on the new loan and wants the security of a stable long-term fixed payment as they prepare for the next stage of life."
+      },
+      {
+        number: "05",
+        title: "Investment Opportunity / Denial Scenario",
+        borrower: "Pitt Rock Jr.",
+        tags: ["Investment", "Credit Challenges", "Denial Risk"],
+        image: imageMap.investment,
+        imageAlt: "Small business owner reviewing investment plans",
+        focus: "Explore maximum equity access while recognizing qualification obstacles and borrower frustration risk.",
+        detail: "Pitt Rock Jr. recently learned about a business and investment opportunity that he believes could significantly improve his financial future. Because of this, he wants to access as much equity from his home as possible and believes the large amount of equity he has built should make the process straightforward. However, Pitt has experienced ongoing financial difficulties over the past several years, including credit challenges, high debt obligations, and prior mortgage hardship issues. He is eager to move quickly and may become frustrated if obstacles arise during the qualification process."
+      },
+      {
+        number: "06",
+        title: "ARM Strategy / Deferred Student Loans",
+        borrower: "Suzi",
+        tags: ["ARM Strategy", "Deferred Loans", "Relocation Plan"],
+        image: imageMap.student,
+        imageAlt: "Homeowner planning a future move with laptop and paperwork",
+        focus: "Consider short-term savings while respecting concerns about future rate changes.",
+        detail: "Suzi wants to improve her monthly cash flow by consolidating most of her existing debt into a new mortgage payment, but she does not want to pay off her deferred student loans because she believes they may eventually qualify for forgiveness. She has struggled to build savings due to her current debt obligations and feels that reducing her monthly payments is the best way to regain financial stability. Suzi does not expect to remain in the home long-term and plans to relocate across the country within the next five years, making her more open to exploring loan options that could provide greater short-term payment savings. Although she is interested in lowering her payment as much as possible, she is cautious about future rate changes and wants to fully understand her options before making a decision."
+      },
+      {
+        number: "07",
+        title: "High Cash Out / Income Analysis / 15-Year Term",
+        borrower: "Patrick and Lorraine Purchaser",
+        tags: ["15-Year Term", "Wedding Funds", "Income Analysis"],
+        image: imageMap.wedding,
+        imageAlt: "Family reviewing wedding and financial plans",
+        focus: "Balance aggressive payoff goals with budget flexibility and lifestyle priorities.",
+        detail: "Patrick and Lorraine Purchaser would like to use the equity in their home to help pay for their daughter’s upcoming wedding and honeymoon while also setting aside additional funds for future investment opportunities. Both borrowers have stable careers and believe their income will continue to increase as they advance professionally. Since they are already refinancing, they are interested in exploring a shorter 15-year mortgage term to align with their long-term goal of paying off their home more aggressively before retirement. At the same time, they want to ensure the new payment still leaves room in their budget for future financial priorities and lifestyle expenses."
+      },
+      {
+        number: "08",
+        title: "Borrower Discovery / Restructuring Scenario",
+        borrower: "Suzi Builder",
+        tags: ["Kitchen Renovation", "Fixed Rate", "Discovery"],
+        image: imageMap.kitchen,
+        imageAlt: "Kitchen renovation design materials and home plans",
+        focus: "Uncover the full debt picture while preserving the borrower’s renovation priority.",
+        detail: "Suzi Builder initially contacts you requesting approximately $40,000 to complete a kitchen renovation that she has wanted to do for years and considers her top financial priority. During the conversation, she explains that she also has several outstanding debts but believes she can manage those balances on her own over time and would prefer not to include them in the refinance if possible. Suzi is cautious about adjustable-rate mortgages because of a negative experience she or someone close to her previously had with changing loan payments, so she strongly prefers the security and predictability of a fixed-rate option. Her main concern is accomplishing the renovation while keeping her overall monthly financial obligations manageable."
+      },
+      {
+        number: "09",
+        title: "Advanced Manual Downgrade / Business Growth",
+        borrower: "Suzi Builder",
+        tags: ["Business Growth", "Manual Downgrade", "Cash Access"],
+        image: imageMap.business,
+        imageAlt: "Business owner reviewing growth strategy on a laptop",
+        focus: "Maximize useful cash access while keeping the mortgage affordable during business expansion.",
+        detail: "Suzi Builder owns a growing business and wants to leverage the equity in her home to invest in new technology, software, marketing, and brand development that she believes will strengthen and stabilize her company long-term. Although her recent income has declined, she is confident these investments will help improve revenue over the next several years. Her priority is accessing as much cash as possible while keeping the new mortgage payment affordable enough to maintain flexibility during the business growth phase. Suzi expects her financial situation to improve substantially in the near future and believes she may be able to pay off the mortgage within the next five to seven years if her expansion plans are successful."
+      },
+      {
+        number: "10",
+        title: "Income Eligibility / Restructuring Scenario",
+        borrower: "Patrick and Lorraine Purchaser",
+        tags: ["Income Eligibility", "$45K Cash Out", "Side Business"],
+        image: imageMap.freelance,
+        imageAlt: "Freelance professional working from home",
+        focus: "Support business growth without creating an uncomfortable fixed-payment obligation.",
+        detail: "Patrick and Lorraine Purchaser want to use the equity in their home to access approximately $45,000 to help support Patrick’s growing freelance side business. The additional funds would primarily be used for business-related expenses and operational support as he works to expand his client base and generate more consistent income. Although they are focused on obtaining cash out, they strongly prefer the predictability and security of a fixed-rate mortgage payment. Their overall goal is to improve their financial flexibility while ensuring the new mortgage payment comfortably fits within their monthly budget."
+      }
+    ];
+
+    const cardGrid = document.getElementById("cardGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resetButton = document.getElementById("resetButton");
+    const emptyState = document.getElementById("emptyState");
+
+    function createProfileCard(profile) {
+      const button = document.createElement("button");
+      button.className = "profile-card";
+      button.type = "button";
+      button.setAttribute("aria-label", `Flip card for FHA CO ${profile.number}: ${profile.title}`);
+      button.dataset.search = [
+        profile.number,
+        profile.title,
+        profile.borrower,
+        profile.tags.join(" "),
+        profile.focus,
+        profile.detail
+      ].join(" ").toLowerCase();
+
+      button.innerHTML = `
+        <div class="card-inner">
+          <article class="card-face card-front">
+            <div>
+              <div class="card-image">
+                <img src="${profile.image}" alt="${profile.imageAlt}" onerror="this.style.display='none'" />
+                <div class="scenario-number">${profile.number}</div>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3 class="scenario-title">${profile.title}</h3>
+                  <p class="borrower-name">${profile.borrower}</p>
+                  <div class="tags">
+                    ${profile.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+                  </div>
+                </div>
+                <p class="card-prompt">View Goal Details</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-face card-back">
+            <div>
+              <h3 class="back-heading">Borrower Goal <span>FHA CO #${Number(profile.number)}</span></h3>
+              <p class="goal-detail">${profile.detail}</p>
+              <div class="key-focus"><strong>Training Focus:</strong> ${profile.focus}</div>
+            </div>
+            <p class="card-prompt">Return to Profile</p>
+          </article>
+        </div>
+      `;
+
+      button.addEventListener("click", () => {
+        button.classList.toggle("is-flipped");
+      });
+
+      button.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          button.classList.toggle("is-flipped");
+        }
+      });
+
+      return button;
+    }
+
+    function renderCards() {
+      cardGrid.innerHTML = "";
+      borrowerProfiles.forEach(profile => cardGrid.appendChild(createProfileCard(profile)));
+    }
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      const cards = Array.from(document.querySelectorAll(".profile-card"));
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const isVisible = card.dataset.search.includes(query);
+        card.style.display = isVisible ? "block" : "none";
+        if (isVisible) visibleCount += 1;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      document.querySelectorAll(".profile-card").forEach(card => {
+        card.classList.remove("is-flipped");
+        card.style.display = "block";
+      });
+      emptyState.style.display = "none";
+      searchInput.focus();
+    });
+
+    searchInput.addEventListener("input", filterCards);
+
+    renderCards();
+  </script>
+</body>
+</html>
